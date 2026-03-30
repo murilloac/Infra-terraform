@@ -1,0 +1,42 @@
+name: cria instancia t2.micro Linux
+# quando fizer um push para a branch main - inicia a PIPELINE
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: #permite rodar a pipeline manualmente
+
+jobs:
+  terraform:
+    name: Criar Instancia t2.micro Linux
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./models-terraform/ec2-linux
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v1
+
+      - name: configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-2
+      #inicia terraform
+      - name: Terraform Init
+        run: terraform init
+      #valida código terraform
+      - name: Terraform validate
+        run: terraform validate
+      #gera o plano de execução
+      - name: Terraform Plan
+        run: terraform plan
+      #e aplica o plano de execução
+      - name: Terraform Apply
+        run: terraform apply -auto-approve

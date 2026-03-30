@@ -25,7 +25,7 @@ resource "aws_s3_bucket" "static_site_bucket" {
     
     tags = {
         Name = "Static Site S3"
-        Environment = "Dev"
+        Environment = "Infra_terraform_portifólio"
     }
 }
 

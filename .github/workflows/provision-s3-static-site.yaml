@@ -1,6 +1,6 @@
 name: Create S3 Static Site
 
-#quando abrir uma Issue - inicia a PIPELINE
+#quando abrir uma Issue - inicia a PIPELINE e cria a infra da bucket a ideia e não precisar de gerar uma solicitação e a criação da infra passa a ser automatizada pelo solicitante
 on:
   issues:
     types:
